@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "comparisons",
+  "info": {
+    "singularName": "comparison",
+    "pluralName": "comparisons",
+    "displayName": "Comparison"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "seo_title": {
+      "type": "string",
+      "maxLength": 70
+    },
+    "seo_description": {
+      "type": "text",
+      "maxLength": 170
+    },
+    "verdict": {
+      "type": "text"
+    },
+    "sensor_a": {
+      "type": "string"
+    },
+    "sensor_b": {
+      "type": "string"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category"
+    },
+    "published_date": {
+      "type": "date"
+    },
+    "content": {
+      "type": "blocks"
+    }
+  }
+}

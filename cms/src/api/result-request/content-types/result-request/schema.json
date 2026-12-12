@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "result_requests",
+  "info": {
+    "singularName": "result-request",
+    "pluralName": "result-requests",
+    "displayName": "Result Request"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "tool": {
+      "type": "string"
+    },
+    "calculation": {
+      "type": "json"
+    },
+    "sent": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

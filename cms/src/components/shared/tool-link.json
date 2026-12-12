@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_shared_tool_links",
+  "info": {
+    "displayName": "Tool link"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

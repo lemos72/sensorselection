@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "hub_pages",
+  "info": {
+    "singularName": "hub-page",
+    "pluralName": "hub-pages",
+    "displayName": "Hub Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "intro_paragraph": {
+      "type": "text"
+    },
+    "seo_title": {
+      "type": "string",
+      "maxLength": 70
+    },
+    "seo_description": {
+      "type": "text",
+      "maxLength": 170
+    },
+    "concept_intro": {
+      "type": "blocks"
+    },
+    "case_study_content": {
+      "type": "blocks"
+    },
+    "related_products": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::product-introduction.product-introduction"
+    },
+    "related_articles": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::article.article"
+    },
+    "related_tool_links": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.tool-link"
+    },
+    "published_date": {
+      "type": "date"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "collectionType",
+  "collectionName": "rfis",
+  "info": {
+    "singularName": "rfi",
+    "pluralName": "rfis",
+    "displayName": "Rfi"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "company": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "phone": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "string"
+    },
+    "timeline": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "category_slug": {
+      "type": "string",
+      "required": true
+    },
+    "need": {
+      "type": "string"
+    },
+    "spec_fields": {
+      "type": "json"
+    },
+    "page_url": {
+      "type": "string"
+    },
+    "review_status": {
+      "type": "enumeration",
+      "enum": [
+        "new",
+        "reviewed",
+        "forwarded",
+        "closed",
+        "spam"
+      ],
+      "default": "new"
+    },
+    "forwarded_to": {
+      "type": "text",
+      "private": true
+    },
+    "utm_source": {
+      "type": "string"
+    },
+    "utm_medium": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    },
+    "utm_term": {
+      "type": "string"
+    },
+    "utm_content": {
+      "type": "string"
+    },
+    "msclkid": {
+      "type": "string"
+    },
+    "gclid": {
+      "type": "string"
+    },
+    "landing_page": {
+      "type": "string"
+    },
+    "referrer": {
+      "type": "string"
+    }
+  }
+}
