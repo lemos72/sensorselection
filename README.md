@@ -51,3 +51,20 @@ All pictures are your own uploads; the site draws none. The home page hero photo
 article live in the Strapi single type **Home Page**; each article has a **cover_image**. Set them in the admin
 screen, or in bulk with `scripts/attach-images.mjs images.json` (check, then `--apply`; see the file header).
 Without a photo, the hero is a plain dark band and cards show text only.
+
+## Put it live on AWS (Strapi server = build host)
+
+| AWS piece | Name |
+| --- | --- |
+| Site bucket (private, CloudFront OAC) | `sensorselection.com` |
+| Backup + transfer bucket | `sensorselection.com-backups` (`strapi/`, `transfer/`) |
+| Server role | `sensor-ec2-role`: AmazonSSMManagedInstanceCore + inline `infra/iam-sensor-ec2-policy.json` |
+| SNS topic | `sensor-lead-alerts` (us-east-1) |
+| Server | Amazon Linux 2023, t3.small, security group `sensor-strapi-sg` (80/443 only), Elastic IP, `api.sensorselection.com` A record |
+
+1. Upload the code zip as `transfer/sensorselection.zip` in the backup bucket.
+2. In Session Manager: `cd /tmp && aws s3 cp s3://sensorselection.com-backups/transfer/sensorselection.zip . && rm -rf /tmp/ss && python3 -m zipfile -e sensorselection.zip /tmp/ss && sudo bash /tmp/ss/sensorselection/infra/server-setup.sh`
+   (installs everything, builds and starts Strapi, gets the HTTPS certificate, asks for the first admin login).
+3. In the Strapi admin, Settings > API Tokens: `server-read` (Read-only, Unlimited) and `setup-scripts` (Full access, 7 days).
+4. `sudo sensor-finish`: asks for the distribution ID and both tokens (hidden), tests the SNS alert, starts alerts, loads starter content, publishes the site.
+5. Later: `sudo sensor-deploy` republishes after content changes. For code updates, upload a new zip and repeat step 2 (keeps database, uploads and .env files).
