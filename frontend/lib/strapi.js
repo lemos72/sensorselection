@@ -53,9 +53,24 @@ export function mediaUrl(media) {
   return url.startsWith('http') ? url : `${STRAPI_URL}${url}`;
 }
 
+// Home page single type: hero text, hero photo and the featured article. Returns null if not set up yet.
+export async function getHomePage() {
+  try {
+    const json = await fetchAPI('/home-page', {
+      'populate[hero_image]': 'true',
+      'populate[featured_article][populate][0]': 'category',
+      'populate[featured_article][populate][1]': 'cover_image',
+    });
+    return json.data || null;
+  } catch (e) {
+    if (String(e.message).includes('404')) return null;
+    throw e;
+  }
+}
+
 // Featured article for the home page: the newest one flagged featured, else the newest.
-export function pickFeatured(articles) {
-  return articles.find((a) => a.featured) || articles[0] || null;
+export function pickFeatured(articles, home) {
+  return home?.featured_article || articles.find((a) => a.featured) || articles[0] || null;
 }
 
 // Comparisons

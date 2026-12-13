@@ -44,3 +44,10 @@ npx serve out    # or python3 -m http.server 3000 -d out
 - Empty dynamic routes build a `__placeholder` page that the sitemap excludes.
 - `deploy.sh` removes `.next` and `out` first and excludes `downloads/*` and the IndexNow key from `--delete`.
 - Tokens live in environment variables or `.env` files, never in script files or git.
+
+## Photos
+
+All pictures are your own uploads; the site draws none. The home page hero photo, hero text and featured
+article live in the Strapi single type **Home Page**; each article has a **cover_image**. Set them in the admin
+screen, or in bulk with `scripts/attach-images.mjs images.json` (check, then `--apply`; see the file header).
+Without a photo, the hero is a plain dark band and cards show text only.

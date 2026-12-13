@@ -34,6 +34,7 @@ async function setPublicPermissions(strapi: Core.Strapi) {
   const wanted = [
     ...PUBLIC_READ.flatMap((n) => [`api::${n}.${n}.find`, `api::${n}.${n}.findOne`]),
     ...PUBLIC_CREATE.map((n) => `api::${n}.${n}.create`),
+    'api::home-page.home-page.find',
     // Needed so cover images come back when articles are populated.
     'plugin::upload.content-api.find',
     'plugin::upload.content-api.findOne',

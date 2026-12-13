@@ -1,16 +1,12 @@
-import { CategoryArt } from './SensorArt';
 import { mediaUrl } from '../lib/strapi';
 
-// Cover image from Strapi when set; otherwise the built-in illustration for the article's category.
-export default function ArticleImage({ article, eager = false, idSuffix = '' }) {
+// The article's own uploaded cover photo. Without one, nothing is drawn (the card shows text only).
+export default function ArticleImage({ article, eager = false }) {
   const src = mediaUrl(article.cover_image);
+  if (!src) return null;
   return (
     <div className="cs-media">
-      {src ? (
-        <img src={src} alt={article.cover_image?.alternativeText || ''} loading={eager ? 'eager' : 'lazy'} />
-      ) : (
-        <CategoryArt slug={article.category?.slug} id={`art-${article.slug}${idSuffix}`} />
-      )}
+      <img src={src} alt={article.cover_image?.alternativeText || article.title} loading={eager ? 'eager' : 'lazy'} />
     </div>
   );
 }
