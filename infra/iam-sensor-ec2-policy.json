@@ -10,8 +10,8 @@
     { "Sid": "ReadTransferFolder", "Effect": "Allow", "Action": "s3:GetObject",
       "Resource": "arn:aws:s3:::sensorselection.com-backups/transfer/*" },
     { "Sid": "InvalidateThisDistribution", "Effect": "Allow", "Action": ["cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"],
-      "Resource": "arn:aws:cloudfront::ACCOUNT_ID:distribution/DISTRIBUTION_ID" },
+      "Resource": "arn:aws:cloudfront::*:distribution/E1IYXIA23GU9GM" },
     { "Sid": "PublishLeadAlerts", "Effect": "Allow", "Action": "sns:Publish",
-      "Resource": "arn:aws:sns:us-east-1:ACCOUNT_ID:sensor-lead-alerts" }
+      "Resource": "arn:aws:sns:us-east-1:*:sensor-lead-alerts" }
   ]
 }

@@ -20,6 +20,7 @@ ACCOUNT=$(curl -s -H "X-aws-ec2-metadata-token: $IMDS" http://169.254.169.254/la
 TOPIC="arn:aws:sns:us-east-1:$ACCOUNT:sensor-lead-alerts"
 
 touch "$CONF"; . "$CONF"
+DISTRIBUTION_ID="${DISTRIBUTION_ID:-E1IYXIA23GU9GM}"   # sensorselection-site, created Dec 13, 2026
 if [ -z "${DISTRIBUTION_ID:-}" ]; then
   read -rp "CloudFront distribution ID (starts with E, from the CloudFront page): " DISTRIBUTION_ID
   DISTRIBUTION_ID=$(echo "$DISTRIBUTION_ID" | tr -d '[:space:]')
