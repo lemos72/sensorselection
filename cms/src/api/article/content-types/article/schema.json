@@ -31,6 +31,17 @@
     "excerpt": {
       "type": "text"
     },
+    "cover_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
     "content": {
       "type": "blocks"
     },

@@ -37,9 +37,26 @@ async function findOneBySlug(path, slug, params = {}) {
 
 // Articles
 export const getArticles = () =>
-  fetchAllPages('/articles', { sort: 'published_date:desc', populate: 'category' });
+  fetchAllPages('/articles', { sort: 'published_date:desc', 'populate[0]': 'category', 'populate[1]': 'cover_image' });
 export const getArticleBySlug = (slug) =>
-  findOneBySlug('/articles', slug, { 'populate[0]': 'category', 'populate[1]': 'author', 'populate[2]': 'tags' });
+  findOneBySlug('/articles', slug, {
+    'populate[0]': 'category',
+    'populate[1]': 'author',
+    'populate[2]': 'tags',
+    'populate[3]': 'cover_image',
+  });
+
+// Strapi upload URLs are relative (/uploads/...) on the local provider; make them absolute.
+export function mediaUrl(media) {
+  const url = media?.formats?.large?.url || media?.url;
+  if (!url) return null;
+  return url.startsWith('http') ? url : `${STRAPI_URL}${url}`;
+}
+
+// Featured article for the home page: the newest one flagged featured, else the newest.
+export function pickFeatured(articles) {
+  return articles.find((a) => a.featured) || articles[0] || null;
+}
 
 // Comparisons
 export const getComparisons = () => fetchAllPages('/comparisons', { sort: 'published_date:desc', populate: 'category' });

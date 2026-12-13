@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import ArticleImage from '../../../components/ArticleImage';
 import BlocksRenderer from '../../../components/BlocksRenderer';
 import CardGrid from '../../../components/CardGrid';
 import NextStep from '../../../components/NextStep';
@@ -47,6 +48,7 @@ export default async function ArticlePage({ params }) {
       )}
       <h1 className="cs-h">{article.title}</h1>
       {article.excerpt && <p className="cs-p"><strong>{article.excerpt}</strong></p>}
+      <div className="cs-article-cover"><ArticleImage article={article} eager /></div>
       <BlocksRenderer content={article.content} />
       <p className="cs-disclaimer">{DISCLAIMER}</p>
       <NextStep categorySlug={article.category?.slug} />
