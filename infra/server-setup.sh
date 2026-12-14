@@ -53,6 +53,7 @@ KEEP=(--exclude .env --exclude '.env.*' --exclude .tmp --exclude 'public/uploads
 rsync -a --delete "${KEEP[@]}" "$SRC/cms/" "$CMS/"
 rsync -a "${KEEP[@]}" "$SRC/alerts/" "$ALERTS/"
 rsync -a --delete "${KEEP[@]}" --exclude 'cms/' "$SRC/" "$REPO/"
+mkdir -p "$CMS/public/uploads" "$CMS/.tmp"   # Strapi refuses to start without the uploads folder
 chown -R "$APP_USER:$APP_USER" "$CMS" "$ALERTS" "$REPO"
 
 say "5/9 Strapi secrets (.env, created once with fresh random values)"
@@ -102,14 +103,16 @@ server {
     location / { return 503; }
 }
 EOF
-  nginx -t && systemctl reload nginx
+  nginx -t || die "Nginx config test failed (see the lines above)"
+  systemctl reload nginx
   MYIP=$(TOKEN=$(curl -sX PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60'); curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4)
   DNSIP=$(getent ahostsv4 "$API_HOST" | awk 'NR==1{print $1}')
   [ "$MYIP" = "$DNSIP" ] || die "$API_HOST points to '${DNSIP:-nothing}', but this server is $MYIP. Fix the api record in Route 53, wait 5 minutes, then run this script again."
   certbot certonly --webroot -w /var/www/certbot -d "$API_HOST" -m "$CERT_EMAIL" --agree-tos -n --no-eff-email
 fi
 install -m 644 "$REPO/infra/nginx-api.conf" "/etc/nginx/conf.d/$API_HOST.conf"
-nginx -t && systemctl reload nginx
+nginx -t || die "Nginx config test failed (see the lines above)"
+systemctl reload nginx
 mkdir -p /etc/letsencrypt/renewal-hooks/deploy
 printf '#!/bin/sh\nsystemctl reload nginx\n' > /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
 chmod +x /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
