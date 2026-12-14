@@ -8,6 +8,8 @@
 # What it does: swap, Node 24, Nginx, Certbot, PM2, a "strapi" service user, Strapi build + start,
 # HTTPS for api.<domain>, nightly DB backup timer, and the sensor-* helper commands.
 set -euo pipefail
+# sudo on Amazon Linux drops /usr/local/bin from PATH; npm global tools (pm2) live there.
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin
 
 DOMAIN="${DOMAIN:-sensorselection.com}"
 API_HOST="api.$DOMAIN"
@@ -78,14 +80,14 @@ else
 fi
 
 say "6/9 Install and build Strapi (takes 5 to 10 minutes on a small server)"
-sudo -u "$APP_USER" -H bash -c "cd '$CMS' && npm ci --no-fund --no-audit && NODE_ENV=production npm run build"
-sudo -u "$APP_USER" -H bash -c "cd '$REPO/frontend' && npm ci --no-fund --no-audit"
+sudo -u "$APP_USER" -H env PATH="$PATH" bash -c "cd '$CMS' && npm ci --no-fund --no-audit && NODE_ENV=production npm run build"
+sudo -u "$APP_USER" -H env PATH="$PATH" bash -c "cd '$REPO/frontend' && npm ci --no-fund --no-audit"
 
 say "7/9 Start Strapi with PM2 (and restart it after reboots)"
-sudo -u "$APP_USER" -H bash -c "cd '$REPO/infra' && (pm2 describe strapi >/dev/null 2>&1 && pm2 restart strapi --update-env || pm2 start ecosystem.config.cjs --only strapi) && pm2 save"
+sudo -u "$APP_USER" -H env PATH="$PATH" bash -c "cd '$REPO/infra' && (pm2 describe strapi >/dev/null 2>&1 && pm2 restart strapi --update-env || pm2 start ecosystem.config.cjs --only strapi) && pm2 save"
 pm2 startup systemd -u "$APP_USER" --hp "$HOME_DIR" >/dev/null
 systemctl enable "pm2-$APP_USER" >/dev/null 2>&1 || true
-if sudo -u "$APP_USER" -H pm2 describe alerts >/dev/null 2>&1; then sudo -u "$APP_USER" -H pm2 restart alerts; fi
+if sudo -u "$APP_USER" -H env PATH="$PATH" pm2 describe alerts >/dev/null 2>&1; then sudo -u "$APP_USER" -H env PATH="$PATH" pm2 restart alerts; fi
 
 say "8/9 Nginx and the HTTPS certificate for $API_HOST"
 echo 'limit_req_zone $binary_remote_addr zone=forms:10m rate=10r/m;' > /etc/nginx/conf.d/00-limits.conf
@@ -114,14 +116,14 @@ chmod +x /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
 systemctl enable --now certbot-renew.timer >/dev/null
 
 say "9/9 Nightly backup timer and helper commands"
-install -m 755 "$REPO/infra/backup-db.sh" /usr/local/bin/sensor-backup
+install -m 755 "$REPO/infra/backup-db.sh" /usr/bin/sensor-backup
 cat > /etc/systemd/system/sensor-backup.service <<EOF
 [Unit]
 Description=Copy Strapi database and uploads to S3
 [Service]
 Type=oneshot
 Environment=BACKUP_BUCKET=$BACKUP_BUCKET CMS_DIR=$CMS
-ExecStart=/usr/local/bin/sensor-backup
+ExecStart=/usr/bin/sensor-backup
 EOF
 cat > /etc/systemd/system/sensor-backup.timer <<EOF
 [Unit]
@@ -134,7 +136,7 @@ WantedBy=timers.target
 EOF
 systemctl daemon-reload
 systemctl enable --now sensor-backup.timer >/dev/null
-for f in sensor-deploy sensor-finish; do install -m 755 "$REPO/infra/$f.sh" "/usr/local/bin/$f"; done
+for f in sensor-deploy sensor-finish; do install -m 755 "$REPO/infra/$f.sh" "/usr/bin/$f"; done
 
 say "Checking Strapi"
 for i in $(seq 1 30); do curl -sf -o /dev/null "http://127.0.0.1:1337/_health" && break; sleep 4; done
@@ -146,7 +148,7 @@ fi
 
 if [ ! -f "$HOME_DIR/.admin-created" ]; then
   say "Create your Strapi admin login now: type your email, a NEW password (hidden, 8+ characters with upper case, lower case and a number), first and last name, then Y"
-  if sudo -u "$APP_USER" -H bash -c "cd '$CMS' && NODE_ENV=production npx strapi admin:create-user"; then
+  if sudo -u "$APP_USER" -H env PATH="$PATH" bash -c "cd '$CMS' && NODE_ENV=production npx strapi admin:create-user"; then
     touch "$HOME_DIR/.admin-created"
   else
     echo "The admin was not created. Run this script again, or open https://$API_HOST/admin right away and create it there."

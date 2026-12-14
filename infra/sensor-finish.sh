@@ -1,10 +1,11 @@
 #!/bin/bash
-# Second and last setup command (installed as /usr/local/bin/sensor-finish). Run: sudo sensor-finish
+# Second and last setup command (installed as /usr/bin/sensor-finish). Run: sudo sensor-finish
 # Asks for two Strapi API tokens (typing is hidden, nothing is shown or logged), then:
 #   saves the read-only token for the site build and lead alerts, sends a test alert email,
 #   starts the alert process, loads the launch categories/hubs/first article, and publishes the site.
 # The full-access token is used once for loading content and is NOT saved anywhere.
 set -euo pipefail
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin
 DOMAIN="${DOMAIN:-sensorselection.com}"
 APP_USER=strapi
 REPO=/home/$APP_USER/sensorselection
@@ -41,18 +42,18 @@ umask 022
 chown "$APP_USER:$APP_USER" "$ALERTS/.env" "$REPO/frontend/.env.production.local"
 
 say "Sending a test lead-alert email"
-sudo -u "$APP_USER" -H bash -c "cd '$ALERTS' && node --env-file=.env alerts.mjs --test-email" || die "SNS test failed. Check the topic name and the server role policy."
-sudo -u "$APP_USER" -H bash -c "cd '$REPO/infra' && (pm2 describe alerts >/dev/null 2>&1 && pm2 restart alerts --update-env || pm2 start ecosystem.config.cjs --only alerts) && pm2 save"
+sudo -u "$APP_USER" -H env PATH="$PATH" bash -c "cd '$ALERTS' && node --env-file=.env alerts.mjs --test-email" || die "SNS test failed. Check the topic name and the server role policy."
+sudo -u "$APP_USER" -H env PATH="$PATH" bash -c "cd '$REPO/infra' && (pm2 describe alerts >/dev/null 2>&1 && pm2 restart alerts --update-env || pm2 start ecosystem.config.cjs --only alerts) && pm2 save"
 
 say "Paste the FULL-ACCESS token (setup-scripts), then press Enter. It is used once and not saved."
 read -rs FULL_TOKEN; echo
 if [ -n "$FULL_TOKEN" ]; then
-  sudo -u "$APP_USER" -H env STRAPI_URL=http://127.0.0.1:1337 STRAPI_TOKEN="$FULL_TOKEN" bash -c "cd '$REPO' && node scripts/seed-2026-12-12-launch-structure.mjs --apply"
+  sudo -u "$APP_USER" -H env PATH="$PATH" STRAPI_URL=http://127.0.0.1:1337 STRAPI_TOKEN="$FULL_TOKEN" bash -c "cd '$REPO' && node scripts/seed-2026-12-12-launch-structure.mjs --apply"
 else
   echo "No token given: skipping the starter content."
 fi
 unset FULL_TOKEN
 
 say "Building and publishing the website (about 3 to 5 minutes)"
-/usr/local/bin/sensor-deploy
+/usr/bin/sensor-deploy
 say "All done. Open https://$DOMAIN in your browser."
