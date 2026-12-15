@@ -31,6 +31,7 @@ export const NAV = [
   { href: '/compare/', label: 'Compare' },
   { href: '/glossary/', label: 'Glossary' },
   { href: '/ask-the-engineer/', label: 'Ask the Engineer' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 export const DISCLAIMER = "General guidance only. Check the official specification and your supplier's datasheet for your design.";
