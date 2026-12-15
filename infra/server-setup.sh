@@ -91,9 +91,9 @@ systemctl enable "pm2-$APP_USER" >/dev/null 2>&1 || true
 if sudo -u "$APP_USER" -H env PATH="$PATH" pm2 describe alerts >/dev/null 2>&1; then sudo -u "$APP_USER" -H env PATH="$PATH" pm2 restart alerts; fi
 
 say "8/9 Nginx and the HTTPS certificate for $API_HOST"
-# Rate-limit POSTs (form submissions) only; an empty key is never limited, so the admin screen's many GETs pass.
+# Rate-limit public form POSTs (/api/...) only; an empty key is never limited, so the admin screen is never throttled.
 cat > /etc/nginx/conf.d/00-limits.conf <<'LIMITS'
-map $request_method $form_limit_key { POST $binary_remote_addr; default ""; }
+map "$request_method:$uri" $form_limit_key { "~^POST:/api/" $binary_remote_addr; default ""; }
 limit_req_zone $form_limit_key zone=forms:10m rate=10r/m;
 limit_req_status 429;
 LIMITS
