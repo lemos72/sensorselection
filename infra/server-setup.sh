@@ -81,7 +81,7 @@ else
 fi
 
 say "6/9 Install and build Strapi (takes 5 to 10 minutes on a small server)"
-sudo -u "$APP_USER" -H env PATH="$PATH" bash -c "cd '$CMS' && npm ci --no-fund --no-audit && NODE_ENV=production npm run build"
+sudo -u "$APP_USER" -H env PATH="$PATH" bash -c "cd '$CMS' && npm ci --no-fund --no-audit && NODE_OPTIONS=--max-old-space-size=2560 NODE_ENV=production npm run build"
 sudo -u "$APP_USER" -H env PATH="$PATH" bash -c "cd '$REPO/frontend' && npm ci --no-fund --no-audit"
 
 say "7/9 Start Strapi with PM2 (and restart it after reboots)"
