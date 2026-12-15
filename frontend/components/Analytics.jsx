@@ -3,7 +3,7 @@ import Script from 'next/script';
 import { useEffect } from 'react';
 import { captureAttribution } from '../lib/forms';
 
-const GA4 = process.env.NEXT_PUBLIC_GA4_ID;
+const GA4 = process.env.NEXT_PUBLIC_GA4_ID || 'G-XK6SQ3H7TZ';
 const CLARITY = process.env.NEXT_PUBLIC_CLARITY_ID;
 const UET = process.env.NEXT_PUBLIC_UET_ID;
 
