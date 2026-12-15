@@ -91,7 +91,12 @@ systemctl enable "pm2-$APP_USER" >/dev/null 2>&1 || true
 if sudo -u "$APP_USER" -H env PATH="$PATH" pm2 describe alerts >/dev/null 2>&1; then sudo -u "$APP_USER" -H env PATH="$PATH" pm2 restart alerts; fi
 
 say "8/9 Nginx and the HTTPS certificate for $API_HOST"
-echo 'limit_req_zone $binary_remote_addr zone=forms:10m rate=10r/m;' > /etc/nginx/conf.d/00-limits.conf
+# Rate-limit POSTs (form submissions) only; an empty key is never limited, so the admin screen's many GETs pass.
+cat > /etc/nginx/conf.d/00-limits.conf <<'LIMITS'
+map $request_method $form_limit_key { POST $binary_remote_addr; default ""; }
+limit_req_zone $form_limit_key zone=forms:10m rate=10r/m;
+limit_req_status 429;
+LIMITS
 systemctl enable --now nginx >/dev/null
 if [ ! -f "/etc/letsencrypt/live/$API_HOST/fullchain.pem" ]; then
   # Plain-HTTP config first, so Let's Encrypt can check the domain.
