@@ -10,6 +10,13 @@ import { PLACEHOLDER, getArticleBySlug, getArticles, getGlossaryTerms, getRelate
 
 export const dynamicParams = false;
 
+// Articles written to the SOP end with the italic disclaimer themselves; show the site one only when they don't.
+function endsWithDisclaimer(content) {
+  const last = Array.isArray(content) ? content[content.length - 1] : null;
+  const text = (last?.children || []).map((c) => c.text || '').join('').trim();
+  return text === DISCLAIMER;
+}
+
 export async function generateStaticParams() {
   return slugParams(await getArticles());
 }
@@ -50,7 +57,7 @@ export default async function ArticlePage({ params }) {
       {article.excerpt && <p className="cs-p"><strong>{article.excerpt}</strong></p>}
       <div className="cs-article-cover"><ArticleImage article={article} eager /></div>
       <BlocksRenderer content={article.content} />
-      <p className="cs-disclaimer">{DISCLAIMER}</p>
+      {!endsWithDisclaimer(article.content) && <p className="cs-disclaimer">{DISCLAIMER}</p>}
       <NextStep categorySlug={article.category?.slug} />
       {related.length > 0 && (
         <section className="cs-section">
