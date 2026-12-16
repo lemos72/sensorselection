@@ -53,6 +53,16 @@ export function mediaUrl(media) {
   return url.startsWith('http') ? url : `${STRAPI_URL}${url}`;
 }
 
+// Picks a smaller Strapi image format when one exists ('large' 1000px, 'medium' 750px, 'small' 500px),
+// falling back to the next size up and then the original upload.
+const SIZE_ORDER = ['small', 'medium', 'large'];
+export function mediaUrlAt(media, size = 'medium') {
+  const formats = media?.formats || {};
+  const url = SIZE_ORDER.slice(SIZE_ORDER.indexOf(size)).map((s) => formats[s]?.url).find(Boolean) || media?.url;
+  if (!url) return null;
+  return url.startsWith('http') ? url : `${STRAPI_URL}${url}`;
+}
+
 // Home page single type: hero text, hero photo and the featured article. Returns null if not set up yet.
 export async function getHomePage() {
   try {

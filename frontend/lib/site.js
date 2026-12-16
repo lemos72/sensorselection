@@ -25,12 +25,10 @@ export const HUB_CTA = {
 };
 
 export const NAV = [
-  { href: '/categories/', label: 'Sensors' },
-  { href: '/hubs/', label: 'Hubs' },
-  { href: '/articles/', label: 'Guides' },
+  { href: '/articles/', label: 'Articles' },
+  { href: '/categories/', label: 'Categories' },
   { href: '/compare/', label: 'Compare' },
-  { href: '/glossary/', label: 'Glossary' },
-  { href: '/ask-the-engineer/', label: 'Ask the Engineer' },
+  { href: '/ask-the-engineer/', label: 'Ask' },
   { href: '/contact/', label: 'Contact' },
 ];
 
