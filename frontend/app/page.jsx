@@ -1,16 +1,23 @@
 import Link from 'next/link';
-import ArticleImage from '../components/ArticleImage';
-import CardGrid from '../components/CardGrid';
-import StoryCard from '../components/StoryCard';
-import { getArticles, getCategories, getHomePage, getHubPages, mediaUrl, pickFeatured } from '../lib/strapi';
+import TopStoryCard from '../components/TopStoryCard';
+import ArticleCard from '../components/ArticleCard';
+import { getArticles, getCategories, getHomePage, mediaUrlAt } from '../lib/strapi';
 import { LAUNCH_CATEGORIES } from '../lib/site';
 
-const DEFAULT_HERO = {
-  hero_eyebrow: 'Industrial and electrical sensors',
-  hero_title: 'Choose the right temperature, current and pressure sensor',
-  hero_text:
-    'Spec-level selection guides for data center cooling and power, EV and automotive, and sensor wiring. Send your specs and get matching options and pricing information.',
+// Hero copy lives here (agreed with Lil L, Dec 16). Strapi's Home Page entry supplies only the
+// optional hero photo, the optional pinned featured article and the SEO title/description.
+const HERO = {
+  eyebrow: 'Industrial and electrical sensors',
+  title: 'Choose the right temperature, current and pressure sensor.',
+  text: 'Practical selection guides for temperature, current and pressure sensors in data center cooling and power, EV and automotive, and industrial systems.',
 };
+
+// Top Stories appears only when at least this many articles are marked featured in Strapi.
+const MIN_TOP_STORIES = 3;
+const MAX_TOP_STORIES = 4;
+const LATEST_COUNT = 6;
+
+const keyOf = (a) => a?.documentId ?? a?.id ?? a?.slug;
 
 export async function generateMetadata() {
   const home = await getHomePage();
@@ -18,78 +25,115 @@ export async function generateMetadata() {
 }
 
 export default async function Home() {
-  const [home, articles, categories, hubs] = await Promise.all([getHomePage(), getArticles(), getCategories(), getHubPages()]);
-  const hero = { ...DEFAULT_HERO, ...Object.fromEntries(Object.entries(home || {}).filter(([, v]) => v)) };
-  const heroSrc = mediaUrl(home?.hero_image);
-  const launch = categories.filter((c) => LAUNCH_CATEGORIES.includes(c.slug));
+  const [home, articles, categories] = await Promise.all([getHomePage(), getArticles(), getCategories()]);
+
+  // Categories: the launch categories in the agreed order, else everything Strapi has.
+  const launch = LAUNCH_CATEGORIES.map((slug) => categories.find((c) => c.slug === slug)).filter(Boolean);
   const shownCategories = launch.length ? launch : categories;
-  const featured = pickFeatured(articles, home);
-  const rest = articles.filter((a) => a.slug !== featured?.slug);
-  const topStories = rest.slice(0, 3);
-  const latest = rest.slice(3, 9);
+
+  // Top Stories: the pinned article (Home Page > featured_article) first, then articles marked
+  // featured, newest first.
+  const flagged = [home?.featured_article, ...articles.filter((a) => a.featured)].filter(Boolean);
+  const topStories = [];
+  for (const a of flagged) {
+    if (topStories.length >= MAX_TOP_STORIES) break;
+    if (!topStories.some((t) => keyOf(t) === keyOf(a))) topStories.push(a);
+  }
+  const showTop = topStories.length >= MIN_TOP_STORIES;
+
+  const latest = articles.slice(0, LATEST_COUNT);
+
+  // Hero mosaic: the Home Page hero photo (if uploaded) and article cover photos. Covers of articles
+  // not already shown lower on the page are used first, so a photo rarely appears twice.
+  const shown = new Set([...(showTop ? topStories : []), ...latest].map(keyOf));
+  const withCover = articles.filter((a) => a.cover_image);
+  const coverOrder = [...withCover.filter((a) => !shown.has(keyOf(a))), ...withCover.filter((a) => shown.has(keyOf(a)))];
+  const heroMedia = [home?.hero_image, ...coverOrder.map((a) => a.cover_image)].filter((m) => m && mediaUrlAt(m));
+  const heroPics = heroMedia.slice(0, 3).map((m, i) => mediaUrlAt(m, i === 0 ? 'large' : 'medium'));
 
   return (
-    <>
-      {/* Hero: the uploaded hero photo fills the band, text sits over it */}
-      <section className={`cs-hero ${heroSrc ? 'has-photo' : ''}`}>
-        {heroSrc && <img className="cs-hero-photo" src={heroSrc} alt={hero.hero_image_alt || home?.hero_image?.alternativeText || ''} fetchPriority="high" />}
-        <div className="cs-container cs-hero-inner">
-          <div className="cs-hero-text">
-            <p className="cs-eyebrow">{hero.hero_eyebrow}</p>
-            <h1 className="cs-h">{hero.hero_title}</h1>
-            <p className="cs-p cs-lead">{hero.hero_text}</p>
+    <div className="cs-hp">
+      {/* Hero: text left, photo mosaic right. Photos are decorative (alt=""). */}
+      <section className="cs-hp-hero">
+        <div className={`cs-container cs-hp-hero-inner${heroPics.length ? '' : ' cs-hp-hero-solo'}`}>
+          <div className="cs-hp-hero-copy">
+            <p className="cs-eyebrow">{HERO.eyebrow}</p>
+            <h1>{HERO.title}</h1>
+            <p className="cs-hp-hero-text">{HERO.text}</p>
             <div className="cs-actions">
-              <Link className="cs-btn" href="/categories/">Browse sensors</Link>
-              <Link className="cs-btn cs-btn-ghost" href="/request-info/temperature-sensors/">Request info</Link>
+              <Link className="cs-btn" href="/categories/">Explore Categories</Link>
+              <Link className="cs-btn cs-btn-ghost" href="/request-info/temperature-sensors/">Request Info</Link>
             </div>
           </div>
+          {heroPics.length > 0 && (
+            <div className={`cs-hp-mosaic cs-hp-mosaic-${heroPics.length}`} aria-hidden="true">
+              {heroPics.map((src, i) => (
+                <div className="cs-hp-mosaic-tile" key={src}>
+                  <img
+                    src={src}
+                    alt=""
+                    decoding="async"
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={i === 0 ? 'high' : undefined}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      <div className="cs-container">
-        {featured && (
-          <section className="cs-section">
-            <p className="cs-eyebrow">Featured guide</p>
-            <Link href={`/articles/${featured.slug}/`} className={`cs-featured ${mediaUrl(featured.cover_image) ? '' : 'no-photo'}`}>
-              <ArticleImage article={featured} eager />
-              <div className="cs-featured-body">
-                {featured.category && <p className="cs-eyebrow">{featured.category.Name}</p>}
-                <h2 className="cs-h">{featured.title}</h2>
-                {featured.excerpt && <p className="cs-p">{featured.excerpt}</p>}
-                <span className="cs-readmore">Read the guide →</span>
-              </div>
-            </Link>
-          </section>
-        )}
-
-        {topStories.length > 0 && (
-          <section className="cs-section">
-            <p className="cs-eyebrow">Top stories</p>
-            <div className="cs-grid" style={{ '--cols': Math.min(topStories.length, 3) }}>
-              {topStories.map((a) => <StoryCard key={a.slug} article={a} />)}
+      {showTop && (
+        <section className="cs-section cs-hp-top">
+          <div className="cs-container">
+            <div className="cs-hp-head">
+              <p className="cs-eyebrow">Editor's picks</p>
+              <h2>Top Stories</h2>
             </div>
-          </section>
-        )}
-
-        <section className="cs-section">
-          <p className="cs-eyebrow">Sensor categories</p>
-          <CardGrid items={shownCategories} hrefFor={(c) => `/categories/${c.slug}/`} titleFor={(c) => c.Name} textFor={(c) => c.description} />
+            <div className="cs-hp-top-grid">
+              {topStories.map((a, i) => <TopStoryCard key={keyOf(a)} article={a} lead={i === 0} />)}
+            </div>
+          </div>
         </section>
+      )}
 
-        {latest.length > 0 && (
-          <section className="cs-section">
-            <p className="cs-eyebrow">Latest guides</p>
-            <CardGrid items={latest} hrefFor={(a) => `/articles/${a.slug}/`} />
-          </section>
-        )}
+      {shownCategories.length > 0 && (
+        <section className="cs-section cs-hp-cats">
+          <div className="cs-container">
+            <div className="cs-hp-head">
+              <p className="cs-eyebrow">Browse by sensor type</p>
+              <h2>Categories</h2>
+              <Link href="/categories/">All categories →</Link>
+            </div>
+            <div className="cs-hp-cat-grid">
+              {shownCategories.map((c, i) => (
+                <Link key={c.slug} href={`/categories/${c.slug}/`} className="cs-hp-cat">
+                  <span className="cs-hp-cat-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="cs-hp-cat-text">
+                    <h3>{c.Name}</h3>
+                    {c.description && <p>{c.description}</p>}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
-        {hubs.length > 0 && (
-          <section className="cs-section">
-            <p className="cs-eyebrow">Topic hubs</p>
-            <CardGrid items={hubs} hrefFor={(h) => `/hubs/${h.slug}/`} textFor={(h) => h.intro_paragraph} />
-          </section>
-        )}
-      </div>
-    </>
+      {latest.length > 0 && (
+        <section className="cs-section cs-hp-latest">
+          <div className="cs-container">
+            <div className="cs-hp-head">
+              <p className="cs-eyebrow">New guides</p>
+              <h2>Latest Articles</h2>
+              <Link href="/articles/">All articles →</Link>
+            </div>
+            <div className="cs-hp-latest-grid">
+              {latest.map((a) => <ArticleCard key={keyOf(a)} article={a} />)}
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
   );
 }
