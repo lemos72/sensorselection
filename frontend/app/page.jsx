@@ -43,11 +43,13 @@ export default async function Home() {
 
   const latest = articles.slice(0, LATEST_COUNT);
 
-  // Hero mosaic: the Home Page hero photo (if uploaded) and article cover photos. Covers of articles
-  // not already shown lower on the page are used first, so a photo rarely appears twice.
-  const shown = new Set([...(showTop ? topStories : []), ...latest].map(keyOf));
-  const withCover = articles.filter((a) => a.cover_image);
-  const coverOrder = [...withCover.filter((a) => !shown.has(keyOf(a))), ...withCover.filter((a) => shown.has(keyOf(a)))];
+  // Hero mosaic: the Home Page hero photo (if uploaded) first, then article covers. Top Stories
+  // covers are never reused here, so the hero never repeats the pictures right below it. Covers of
+  // articles outside Latest Articles are preferred over ones that also appear there.
+  const inTop = new Set((showTop ? topStories : []).map(keyOf));
+  const inLatest = new Set(latest.map(keyOf));
+  const withCover = articles.filter((a) => a.cover_image && !inTop.has(keyOf(a)));
+  const coverOrder = [...withCover.filter((a) => !inLatest.has(keyOf(a))), ...withCover.filter((a) => inLatest.has(keyOf(a)))];
   const heroMedia = [home?.hero_image, ...coverOrder.map((a) => a.cover_image)].filter((m) => m && mediaUrlAt(m));
   const heroPics = heroMedia.slice(0, 3).map((m, i) => mediaUrlAt(m, i === 0 ? 'large' : 'medium'));
 
