@@ -19,7 +19,20 @@ export const TOPIC_GROUPS = {
       'why-a-temperature-sensor-reads-wrong',
       'surface-temperature-measurement-clamp-on-and-adhesive-sensors',
       'thermowells-when-to-use-one-and-how-to-size-it',
+    ] },
+    { title: 'Wiring and signals', slugs: [
+      '2-wire-vs-3-wire-vs-4-wire-rtd-connections',
+      'i2c-vs-spi-vs-analog-temperature-sensors',
+      'shielding-and-grounding-sensor-cables',
+    ] },
+    { title: 'Connectors and cables', slugs: [
       'sensor-connectors-and-cabling-inside-ocp-racks',
+      'sealed-automotive-sensor-connectors-what-to-specify',
+      'overmolded-sensor-cable-assemblies-what-to-specify',
+      'sensor-cable-jackets-pvc-vs-pur-vs-tpe',
+    ] },
+    { title: 'HVAC', slugs: [
+      'duct-temperature-sensors-single-point-vs-averaging',
     ] },
     { title: 'Data center', slugs: [
       'sensors-for-liquid-cooled-ai-server-racks',
@@ -52,6 +65,9 @@ export const TOPIC_GROUPS = {
       'rogowski-coils-vs-current-transformers-for-ac-power-monitoring',
       'current-transformer-accuracy-classes-explained-iec-61869-2',
       'split-core-current-sensors-for-branch-circuit-monitoring',
+    ] },
+    { title: 'Wiring and signals', slugs: [
+      'modbus-rtu-sensors-over-rs-485',
     ] },
     { title: 'Residual current', slugs: [
       'residual-current-monitoring-in-data-center-power-distribution',
@@ -88,6 +104,16 @@ export const TOPIC_GROUPS = {
       'proof-pressure-burst-pressure-and-water-hammer',
       'pressure-sensor-media-compatibility-glycol-refrigerants-and-oils',
     ] },
+    { title: 'Wiring and signals', slugs: [
+      '2-wire-vs-3-wire-4-20-ma-transmitters',
+      'io-link-sensors-explained',
+      'sent-vs-analog-outputs-for-automotive-sensors',
+      'how-long-can-a-sensor-cable-be',
+    ] },
+    { title: 'Connectors and ports', slugs: [
+      'm12-sensor-connectors-codings-and-pinouts',
+      'pressure-sensor-port-threads-npt-vs-g-vs-sae',
+    ] },
     { title: 'Data center and HVAC', slugs: [
       'pressure-sensors-for-coolant-distribution-units',
       'gauge-vs-differential-pressure-sensors-in-liquid-cooling-loops',
@@ -118,6 +144,9 @@ export const TOPIC_GROUPS = {
     ] },
     { title: 'Coolant quality', slugs: [
       'coolant-quality-sensors-conductivity-ph-and-turbidity',
+    ] },
+    { title: 'Sealing and protection', slugs: [
+      'ip67-vs-ip69k-for-sensors-and-sensor-connectors',
     ] },
   ],
   'flow-sensors': [
