@@ -36,6 +36,9 @@ export const TOPIC_GROUPS = {
       'temperature-monitoring-in-ev-charging-connectors-and-cables',
       'temperature-sensors-in-ev-heat-pumps-and-cabin-hvac',
     ] },
+    { title: 'Battery storage', slugs: [
+      'temperature-sensors-for-battery-energy-storage-racks',
+    ] },
   ],
   'current-sensors': [
     { title: 'Sensor types and accuracy', slugs: [
@@ -67,6 +70,10 @@ export const TOPIC_GROUPS = {
       'current-sensing-in-dc-fast-chargers',
       'current-sensors-for-12-v-and-48-v-vehicle-systems',
     ] },
+    { title: 'Solar and battery storage', slugs: [
+      'current-sensors-for-solar-and-storage-inverters',
+      'dc-ground-fault-sensing-in-battery-storage',
+    ] },
   ],
   'pressure-sensors': [
     { title: 'Sensor types and outputs', slugs: [
@@ -93,6 +100,9 @@ export const TOPIC_GROUPS = {
       'brake-and-hydraulic-pressure-sensors-in-evs',
       'tire-pressure-monitoring-sensors-tpms-explained',
       'pressure-sensors-for-hydrogen-fuel-cell-vehicles',
+    ] },
+    { title: 'Battery storage', slugs: [
+      'coolant-pressure-sensors-for-battery-storage-containers',
     ] },
   ],
   'level-and-leak-sensors': [
@@ -125,6 +135,27 @@ export const TOPIC_GROUPS = {
       'flow-meter-accuracy-percent-of-reading-vs-full-scale',
       'flow-sensors-and-glycol-what-viscosity-changes',
       'measuring-flow-per-rack-manifold-branch-and-cold-plate',
+    ] },
+  ],
+  'gas-and-humidity-sensors': [
+    { title: 'Hydrogen and battery gas', slugs: [
+      'hydrogen-sensors-for-battery-rooms-and-ups-rooms',
+      'off-gas-detection-in-battery-energy-storage-systems',
+      'nfpa-855-and-nfpa-69-what-they-mean-for-gas-sensors',
+      'gas-sensors-for-ev-battery-packs',
+    ] },
+    { title: 'Gas sensor types', slugs: [
+      'catalytic-vs-thermal-conductivity-vs-electrochemical-hydrogen-sensors',
+      'ndir-vs-electrochemical-gas-sensors',
+    ] },
+    { title: 'HVAC and refrigerants', slugs: [
+      'a2l-refrigerant-leak-sensors-what-to-specify',
+      'co2-sensors-for-demand-controlled-ventilation',
+    ] },
+    { title: 'Humidity', slugs: [
+      'relative-humidity-sensors-for-data-halls',
+      'capacitive-vs-resistive-humidity-sensors',
+      'humidity-sensor-drift-and-calibration',
     ] },
   ],
 };

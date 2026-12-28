@@ -97,6 +97,26 @@ export const RFI_FIELD_CONFIGS = {
       { name: 'output', label: 'Output', type: 'select', options: ['4-20 mA', '0-10 V', 'Pulse or frequency', 'Switch (PNP/NPN)', 'Relay', 'Modbus', 'IO-Link', 'Not sure'] },
     ],
   },
+  'gas-and-humidity-sensors': {
+    label: 'Gas and humidity sensor request',
+    hero: 'Tell us what you need to detect, where, and at what level. We send back matching options and pricing information.',
+    needs: [
+      { id: 'battery', label: 'Battery room or energy storage', description: 'Hydrogen, off-gas, combustible gas' },
+      { id: 'refrigerant', label: 'Refrigerant leak', description: 'A2L units, chillers, machine rooms' },
+      { id: 'air', label: 'CO2 or humidity', description: 'Ventilation, data halls, HVAC' },
+      { id: 'other', label: 'Something else', description: 'Describe it in the notes' },
+    ],
+    fields: [
+      { name: 'measurand', label: 'What to detect', type: 'select', options: ['Hydrogen', 'Battery off-gas', 'Combustible gas (% LFL)', 'Carbon monoxide', 'Refrigerant', 'CO2', 'Relative humidity', 'Dew point', 'Not sure'], needs: ['battery', 'refrigerant', 'air', 'other'] },
+      { name: 'range', label: 'Range or alarm level', type: 'text', placeholder: 'e.g. 0 to 4% hydrogen, alarm at 1%', needs: ['battery', 'refrigerant', 'air', 'other'] },
+      { name: 'refrigerant', label: 'Refrigerant', type: 'text', placeholder: 'e.g. R-32, R-454B', needs: ['refrigerant'] },
+      { name: 'battery_type', label: 'Battery type', type: 'text', placeholder: 'e.g. lead-acid UPS, LFP storage container', needs: ['battery'] },
+      { name: 'accuracy', label: 'Accuracy needed', type: 'text', placeholder: 'e.g. 2% RH, 50 ppm CO2', needs: ['air'] },
+      { name: 'location', label: 'Mounting location', type: 'text', placeholder: 'e.g. ceiling, duct, rack, wall', needs: ['battery', 'refrigerant', 'air'] },
+      { name: 'standard', label: 'Standard or approval required', type: 'text', placeholder: 'e.g. UL 60335-2-40, NFPA 855' },
+      { name: 'output', label: 'Output', type: 'select', options: ['Relay', '4-20 mA', '0-10 V', 'Modbus', 'BACnet', 'CAN', 'I2C or SPI', 'Not sure'] },
+    ],
+  },
   'custom-requests': {
     label: 'Custom or hard-to-find sensor request',
     hero: 'Describe what you need. We look for matching options; we cannot promise price, minimum order, lead time or feasibility.',
