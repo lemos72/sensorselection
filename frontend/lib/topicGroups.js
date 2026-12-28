@@ -1,0 +1,130 @@
+// Topic groups on each category page: heading, then article slugs in display order.
+// An article that is not listed here still shows, under "More guides". Unpublished slugs are skipped.
+export const TOPIC_GROUPS = {
+  'temperature-sensors': [
+    { title: 'Thermistors', slugs: [
+      'how-to-choose-an-ntc-thermistor-for-server-and-coolant-temperature',
+      'ntc-thermistor-beta-value-and-resistance-tables-explained',
+      'ntc-vs-ptc-thermistors-what-is-the-difference',
+    ] },
+    { title: 'RTDs and thermocouples', slugs: [
+      'ntc-vs-rtd-vs-thermocouple-for-data-center-temperature-sensing',
+      'pt100-vs-pt1000-which-rtd-to-choose',
+      'rtd-tolerance-classes-explained-iec-60751',
+      'thermocouple-types-k-j-t-and-n-which-to-use',
+      'thermocouple-cold-junction-compensation-and-extension-wire',
+    ] },
+    { title: 'Installation and accuracy', slugs: [
+      'what-to-include-in-a-sensor-request-for-quote',
+      'why-a-temperature-sensor-reads-wrong',
+      'surface-temperature-measurement-clamp-on-and-adhesive-sensors',
+      'thermowells-when-to-use-one-and-how-to-size-it',
+      'sensor-connectors-and-cabling-inside-ocp-racks',
+    ] },
+    { title: 'Data center', slugs: [
+      'sensors-for-liquid-cooled-ai-server-racks',
+      'supply-and-return-coolant-temperature-measuring-delta-t-and-heat-load',
+      'ashrae-temperature-limits-for-ai-servers-and-liquid-cooling',
+      'server-inlet-air-temperature-sensors-and-hot-spot-monitoring',
+      'sensors-for-rear-door-heat-exchangers',
+      'dew-point-and-condensation-control-in-liquid-cooled-data-centers',
+      'chiller-and-cooling-tower-water-temperature-sensors',
+    ] },
+    { title: 'EV and automotive', slugs: [
+      'temperature-sensors-for-ev-battery-packs',
+      'temperature-sensing-in-ev-motors-and-inverters',
+      'temperature-monitoring-in-ev-charging-connectors-and-cables',
+      'temperature-sensors-in-ev-heat-pumps-and-cabin-hvac',
+    ] },
+  ],
+  'current-sensors': [
+    { title: 'Sensor types and accuracy', slugs: [
+      'open-loop-vs-closed-loop-current-sensors',
+      'fluxgate-current-sensors-explained',
+      'hall-effect-vs-shunt-current-sensing-for-48-v-rack-power',
+      'current-sensor-accuracy-offset-gain-error-and-temperature-drift',
+      'current-sensor-isolation-working-voltage-creepage-and-clearance',
+    ] },
+    { title: 'AC current transformers and Rogowski coils', slugs: [
+      'rogowski-coils-vs-current-transformers-for-ac-power-monitoring',
+      'current-transformer-accuracy-classes-explained-iec-61869-2',
+      'split-core-current-sensors-for-branch-circuit-monitoring',
+    ] },
+    { title: 'Residual current', slugs: [
+      'residual-current-monitoring-in-data-center-power-distribution',
+      'residual-current-detection-in-ev-chargers-6-ma-dc-and-type-b',
+    ] },
+    { title: 'Data center power', slugs: [
+      'how-to-choose-a-current-sensor-for-server-power-shelves-and-busbars',
+      '800-v-dc-rack-power-what-changes-for-current-sensing',
+      'current-sensors-for-busway-and-tap-off-boxes',
+      'current-monitoring-for-ups-and-battery-storage-in-data-centers',
+    ] },
+    { title: 'EV and automotive', slugs: [
+      'current-sensors-for-ev-battery-management-systems',
+      'phase-current-sensors-for-ev-traction-inverters',
+      'current-sensors-for-ev-on-board-chargers',
+      'current-sensing-in-dc-fast-chargers',
+      'current-sensors-for-12-v-and-48-v-vehicle-systems',
+    ] },
+  ],
+  'pressure-sensors': [
+    { title: 'Sensor types and outputs', slugs: [
+      'piezoresistive-vs-ceramic-vs-thin-film-pressure-sensors',
+      'pressure-switch-vs-pressure-transducer',
+      'pressure-transducer-outputs-ratiometric-0-10-v-and-4-20-ma',
+      'how-to-replace-an-obsolete-thermistor-or-pressure-transducer',
+    ] },
+    { title: 'Accuracy, ratings and media', slugs: [
+      'pressure-sensor-accuracy-total-error-band-explained',
+      'pressure-transducer-calibration-zero-span-and-how-often',
+      'proof-pressure-burst-pressure-and-water-hammer',
+      'pressure-sensor-media-compatibility-glycol-refrigerants-and-oils',
+    ] },
+    { title: 'Data center and HVAC', slugs: [
+      'pressure-sensors-for-coolant-distribution-units',
+      'gauge-vs-differential-pressure-sensors-in-liquid-cooling-loops',
+      'pressure-decay-leak-detection-in-liquid-cooling-loops',
+      'refrigerant-pressure-transducers-for-chillers-and-hvac',
+    ] },
+    { title: 'EV and automotive', slugs: [
+      'battery-pack-pressure-sensing-for-thermal-runaway-detection',
+      'pressure-sensors-in-ev-thermal-management',
+      'brake-and-hydraulic-pressure-sensors-in-evs',
+      'tire-pressure-monitoring-sensors-tpms-explained',
+      'pressure-sensors-for-hydrogen-fuel-cell-vehicles',
+    ] },
+  ],
+  'level-and-leak-sensors': [
+    { title: 'Leak detection', slugs: [
+      'rope-vs-spot-leak-sensors-for-liquid-cooled-racks',
+      'where-to-place-leak-sensors-in-racks-manifolds-and-cdus',
+      'ocp-rope-leak-sensor-specification-explained',
+      'addressable-vs-non-addressable-leak-detection-cable',
+    ] },
+    { title: 'Level sensors', slugs: [
+      'float-vs-capacitive-vs-optical-level-sensors',
+      'coolant-level-sensors-for-cdu-reservoirs',
+    ] },
+    { title: 'Coolant quality', slugs: [
+      'coolant-quality-sensors-conductivity-ph-and-turbidity',
+    ] },
+  ],
+  'flow-sensors': [
+    { title: 'Choosing a flow sensor', slugs: [
+      'how-to-choose-a-flow-sensor-for-a-liquid-cooling-loop',
+      'flow-switch-vs-flow-sensor-which-do-you-need',
+    ] },
+    { title: 'Flow meter types', slugs: [
+      'ultrasonic-vs-electromagnetic-vs-vortex-flow-meters',
+      'turbine-and-paddlewheel-flow-sensors-where-they-fit',
+      'measuring-coolant-flow-with-differential-pressure',
+    ] },
+    { title: 'Installation and accuracy', slugs: [
+      'flow-meter-straight-run-and-installation-rules',
+      'flow-meter-accuracy-percent-of-reading-vs-full-scale',
+      'flow-sensors-and-glycol-what-viscosity-changes',
+      'measuring-flow-per-rack-manifold-branch-and-cold-plate',
+    ] },
+  ],
+};

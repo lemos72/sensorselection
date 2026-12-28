@@ -2,8 +2,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sensorsele
 export const SITE_NAME = 'Sensor Selection';
 export const SITE_TAGLINE = 'Selection guides for industrial and electrical sensors';
 
-// Launch categories (Phase 0). Keys must match real Strapi category slugs.
-export const LAUNCH_CATEGORIES = ['temperature-sensors', 'current-sensors', 'pressure-sensors'];
+// Categories shown on the home page, in this order. Must match real Strapi category slugs; missing ones are skipped.
+export const LAUNCH_CATEGORIES = ['temperature-sensors', 'current-sensors', 'pressure-sensors', 'level-and-leak-sensors', 'flow-sensors'];
 
 // Hubs. A new hub needs an entry in HUB_NAMES, RELATED_HUBS and HUB_CTA.
 export const HUB_NAMES = {

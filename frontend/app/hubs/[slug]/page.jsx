@@ -4,7 +4,7 @@ import BlocksRenderer from '../../../components/BlocksRenderer';
 import CardGrid from '../../../components/CardGrid';
 import Placeholder from '../../../components/Placeholder';
 import { HUB_CTA, HUB_NAMES, RELATED_HUBS } from '../../../lib/site';
-import { PLACEHOLDER, getHubBySlug, getHubPages, slugParams } from '../../../lib/strapi';
+import { PLACEHOLDER, getArticles, getHubBySlug, getHubPages, slugParams } from '../../../lib/strapi';
 
 export const dynamicParams = false;
 export async function generateStaticParams() {
@@ -19,10 +19,20 @@ export async function generateMetadata({ params }) {
 export default async function HubPage({ params }) {
   const { slug } = await params;
   if (slug === PLACEHOLDER) return <Placeholder />;
-  const hub = await getHubBySlug(slug);
+  const [hub, hubs, articles] = await Promise.all([getHubBySlug(slug), getHubPages(), getArticles()]);
   if (!hub) notFound();
+  // Group the hub's articles by category, keeping the order set in the hub.
+  const bySlug = new Map(articles.map((a) => [a.slug, a]));
+  const groups = new Map();
+  for (const item of hub.related_articles || []) {
+    const a = bySlug.get(item.slug);
+    if (!a) continue;
+    const name = a.category?.Name || 'More guides';
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(a);
+  }
   const cta = HUB_CTA[slug];
-  const related = (RELATED_HUBS[slug] || []).filter((s) => HUB_NAMES[s]);
+  const related = (RELATED_HUBS[slug] || []).filter((s) => HUB_NAMES[s] && hubs.some((h) => h.slug === s)); // only link to hubs that are published
   return (
     <>
       <section className="cs-band cs-band-dark">
@@ -34,13 +44,15 @@ export default async function HubPage({ params }) {
         </div>
       </section>
       <div className="cs-container">
-        <section className="cs-section">
-          <h2 className="cs-h">Guides in this hub</h2>
-          <CardGrid items={hub.related_articles || []} hrefFor={(a) => `/articles/${a.slug}/`} />
-        </section>
         {hub.concept_intro?.length > 0 && (
           <section className="cs-section cs-narrow"><BlocksRenderer content={hub.concept_intro} /></section>
         )}
+        {[...groups].map(([name, items]) => (
+          <section className="cs-section" key={name}>
+            <h2 className="cs-h">{name}</h2>
+            <CardGrid items={items} hrefFor={(a) => `/articles/${a.slug}/`} />
+          </section>
+        ))}
         {hub.related_tool_links?.length > 0 && (
           <section className="cs-section">
             <h2 className="cs-h">Tools</h2>
