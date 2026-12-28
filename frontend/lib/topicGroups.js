@@ -33,6 +33,7 @@ export const TOPIC_GROUPS = {
     ] },
     { title: 'HVAC', slugs: [
       'duct-temperature-sensors-single-point-vs-averaging',
+      'superheat-and-subcooling-pairing-temperature-and-pressure-sensors',
     ] },
     { title: 'Data center', slugs: [
       'sensors-for-liquid-cooled-ai-server-racks',
@@ -119,6 +120,7 @@ export const TOPIC_GROUPS = {
       'gauge-vs-differential-pressure-sensors-in-liquid-cooling-loops',
       'pressure-decay-leak-detection-in-liquid-cooling-loops',
       'refrigerant-pressure-transducers-for-chillers-and-hvac',
+      'duct-static-pressure-and-filter-pressure-sensors',
     ] },
     { title: 'EV and automotive', slugs: [
       'battery-pack-pressure-sensing-for-thermal-runaway-detection',
@@ -185,6 +187,29 @@ export const TOPIC_GROUPS = {
       'relative-humidity-sensors-for-data-halls',
       'capacitive-vs-resistive-humidity-sensors',
       'humidity-sensor-drift-and-calibration',
+    ] },
+  ],
+  'position-and-speed-sensors': [
+    { title: 'Proximity and distance', slugs: [
+      'inductive-vs-capacitive-vs-hall-proximity-sensors',
+      'ultrasonic-distance-sensors-range-beam-angle-and-blind-zone',
+      'pnp-vs-npn-sensor-outputs',
+    ] },
+    { title: 'Rotary, linear and tilt', slugs: [
+      'absolute-vs-incremental-encoders',
+      'contactless-vs-potentiometric-position-sensors',
+      'lvdt-vs-magnetostrictive-linear-position-sensors',
+      'mems-tilt-sensors-for-heavy-equipment',
+    ] },
+    { title: 'EV and automotive', slugs: [
+      'resolver-vs-inductive-vs-magnetic-rotor-position-sensors',
+      'accelerator-and-brake-pedal-position-sensors',
+      'steering-angle-sensors-how-to-choose',
+      'wheel-speed-sensors-passive-vs-active',
+    ] },
+    { title: 'Data center and HVAC', slugs: [
+      'speed-sensing-for-cooling-fans-and-pumps',
+      'valve-position-feedback-in-cooling-loops',
     ] },
   ],
 };

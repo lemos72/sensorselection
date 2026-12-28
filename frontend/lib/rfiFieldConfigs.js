@@ -117,6 +117,26 @@ export const RFI_FIELD_CONFIGS = {
       { name: 'output', label: 'Output', type: 'select', options: ['Relay', '4-20 mA', '0-10 V', 'Modbus', 'BACnet', 'CAN', 'I2C or SPI', 'Not sure'] },
     ],
   },
+  'position-and-speed-sensors': {
+    label: 'Position and speed sensor request',
+    hero: 'Tell us what moves, how far and how fast. We send back matching options and pricing information.',
+    needs: [
+      { id: 'proximity', label: 'Presence or distance', description: 'Proximity switch, ultrasonic distance' },
+      { id: 'position', label: 'Position, angle or tilt', description: 'Encoder, linear sensor, valve, inclinometer' },
+      { id: 'speed', label: 'Speed', description: 'Fan, pump, wheel, motor shaft' },
+      { id: 'other', label: 'Something else', description: 'Describe it in the notes' },
+    ],
+    fields: [
+      { name: 'technology', label: 'Technology', type: 'select', options: ['Inductive', 'Capacitive', 'Hall effect or magnetic', 'Encoder', 'Resolver', 'Potentiometer', 'LVDT', 'Magnetostrictive', 'Ultrasonic', 'MEMS tilt', 'Not sure'], needs: ['proximity', 'position', 'speed', 'other'] },
+      { name: 'target', label: 'What is measured', type: 'text', placeholder: 'e.g. steel gear, valve stem, boom angle', needs: ['proximity', 'position', 'speed', 'other'] },
+      { name: 'range', label: 'Range, stroke or angle', type: 'text', placeholder: 'e.g. 0 to 200 mm, 360 degrees', needs: ['proximity', 'position'] },
+      { name: 'speed', label: 'Highest speed', type: 'text', placeholder: 'e.g. 6000 rpm, 48 teeth', needs: ['speed'] },
+      { name: 'accuracy', label: 'Accuracy needed', type: 'text', placeholder: 'e.g. 0.1 mm, 0.5 degrees', needs: ['position'] },
+      { name: 'environment', label: 'Environment', type: 'text', placeholder: 'e.g. -40 to 85 °C, oil, wash-down, vibration' },
+      { name: 'output', label: 'Output', type: 'select', options: ['PNP', 'NPN', 'Pulse or tach', '0.5-4.5 V', '0-10 V', '4-20 mA', 'SSI', 'IO-Link', 'CAN or CANopen', 'SENT', 'Not sure'] },
+      { name: 'connector', label: 'Connector or cable', type: 'text', placeholder: 'e.g. M12 4-pin, 2 m cable' },
+    ],
+  },
   'custom-requests': {
     label: 'Custom or hard-to-find sensor request',
     hero: 'Describe what you need. We look for matching options; we cannot promise price, minimum order, lead time or feasibility.',
